@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a Lockin account and set your daily fitness goal.">
+    <title>Create account | Lockin</title>
+    <link rel="stylesheet" href="css/shared.css"><link rel="stylesheet" href="css/login.css">
+  </head>
+  <body data-page="login">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header login-header"><a class="brand" href="index.html" aria-label="Lockin home"><span class="brand__mark" aria-hidden="true">L</span><span>LOCKIN</span></a><span class="demo-badge">Front-end demo</span></header>
+    <main id="main-content" class="login-layout">
+      <section class="login-story" aria-labelledby="signup-title"><p class="eyebrow">Start with a goal</p><h1 id="signup-title">Build your next chapter.</h1><p>Create a profile, calculate your target, and start tracking what you eat and how you train.</p></section>
+      <section class="login-card" aria-labelledby="signup-form-title">
+        <div class="login-card__mark" aria-hidden="true">L</div><p class="eyebrow">Join Lockin</p><h2 id="signup-form-title">Create account</h2>
+        <p class="muted">Your first step toward a plan built for you.</p>
+        <div class="form-alert" id="signup-error" role="alert" hidden></div>
+        <form class="login-form" id="signup-form" novalidate>
+          <div class="form-field"><label for="first-name">First name</label><input id="first-name" name="firstName" autocomplete="given-name" maxlength="60" required aria-describedby="first-name-error"><span class="field-error" id="first-name-error"></span></div>
+          <div class="form-field"><label for="signup-email">Email address</label><input id="signup-email" name="email" type="email" autocomplete="email" required aria-describedby="signup-email-error"><span class="field-error" id="signup-email-error"></span></div>
+          <div class="form-field"><label for="signup-password">Password</label><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="signup-password-error"><span class="field-error" id="signup-password-error"></span></div>
+          <div class="form-field"><label for="confirm-password">Confirm password</label><input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required aria-describedby="confirm-password-error"><span class="field-error" id="confirm-password-error"></span></div>
+          <button class="login-submit" id="signup-submit" type="submit">Create account</button>
+          <p class="demo-copy">Demo mode accepts any valid email; real accounts require the backend.</p>
+        </form>
+        <p class="signup-link">Already have an account? <a href="index.html">Sign in</a></p>
+      </section>
+    </main>
+    <script type="module" src="js/signup.js"></script>
+  </body>
+</html>

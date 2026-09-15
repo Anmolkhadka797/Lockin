@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <meta name="description" content="Sign in to Lockin and take control of your daily fitness progress.">
+    <title>Sign in | Lockin</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body data-page="login">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header login-header">
+      <a class="brand" href="index.html" aria-label="Lockin home"><span class="brand__mark" aria-hidden="true">L</span><span>LOCKIN</span></a>
+      <span class="demo-badge">Front-end demo</span>
+    </header>
+
+    <main id="main-content" class="login-layout">
+      <section class="login-story" aria-labelledby="login-title">
+        <p class="eyebrow">Discipline, visualized</p>
+        <h1 id="login-title">Your strongest routine starts here.</h1>
+        <p>Track the fuel, movement, and small daily wins that move you forward.</p>
+        <div class="login-preview" aria-hidden="true">
+          <div><span>Daily energy</span><strong>68%</strong></div>
+          <div class="login-preview__bar"><span></span></div>
+          <small>Every choice builds momentum.</small>
+        </div>
+      </section>
+
+      <section class="login-card" aria-labelledby="signin-heading">
+        <div class="login-card__mark" aria-hidden="true">L</div>
+        <p class="eyebrow">Welcome back</p>
+        <h2 id="signin-heading">Lock in your day.</h2>
+        <p class="muted">Sign in to open your personal dashboard.</p>
+
+        <div id="form-error" class="form-alert" role="alert" hidden></div>
+        <form id="login-form" class="login-form" novalidate>
+          <div class="form-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="alex@example.com" aria-describedby="email-error" required>
+            <span id="email-error" class="field-error"></span>
+          </div>
+          <div class="form-field">
+            <div class="field-label-row"><label for="password">Password</label><a href="#forgot-password" data-forgot-password>Forgot password?</a></div>
+            <div class="password-input">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" aria-describedby="password-error" required>
+              <button type="button" data-password-toggle aria-label="Show password">Show</button>
+            </div>
+            <span id="password-error" class="field-error"></span>
+          </div>
+          <label class="remember-option"><input name="remember" type="checkbox"><span>Remember me on this device</span></label>
+          <button class="login-submit" type="submit"><span data-button-text>Sign in to Lockin</span><span class="button-spinner" aria-hidden="true"></span></button>
+          <p class="demo-copy">Demo login: use any valid email and a password with at least 8 characters.</p>
+        </form>
+
+        <div class="login-divider"><span>or continue with Google</span></div>
+        <div id="google-signin-button" class="google-button" aria-label="Google sign-in button"></div>
+        <div id="login-status" class="login-status" role="status" aria-live="polite"></div>
+
+        <p class="login-notice">Demo email login is not secure authentication. Production Google sessions require server-side token verification.</p>
+        <p class="signup-link">New to Lockin? <a href="signup.html">Create an account</a></p>
+        <details class="setup-help" id="oauth-setup-help">
+          <summary>Set up Google Sign-In</summary>
+          <p>Add your Google Web Client ID to <code>js/config.js</code> and authorize <code>http://localhost:5500</code> in Google Cloud.</p>
+        </details>
+      </section>
+    </main>
+
+    <script type="module" src="js/shared.js"></script>
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track daily calories, macros, meals, workouts, and activity with Lockin.">
+    <title>Dashboard | Lockin</title>
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+  </head>
+  <body data-page="dashboard">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="dashboard-shell">
+      <header class="dashboard-header">
+        <a class="brand" href="dashboard.html" aria-label="Lockin dashboard"><span class="brand__mark" aria-hidden="true">L</span><span>LOCKIN</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true">Menu</span><span class="sr-only">Toggle navigation</span></button>
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+          <a href="dashboard.html" data-nav-page="dashboard"><span aria-hidden="true">⌂</span> Overview</a>
+          <a href="#food-log"><span aria-hidden="true">+</span> Food log</a>
+          <a href="#workouts"><span aria-hidden="true">↗</span> Workouts</a>
+          <a href="calculator.html" data-nav-page="calculator"><span aria-hidden="true">◎</span> Profile & goal</a>
+        </nav>
+        <div class="header-actions">
+          <button class="quick-button" type="button" data-logout>Log out</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="dashboard-main">
+        <section class="dashboard-intro" aria-labelledby="dashboard-title">
+          <div>
+            <p class="dashboard-date" data-current-date>Loading today’s date…</p>
+            <h1 id="dashboard-title">Hello, <span data-user-name>athlete</span></h1>
+            <p class="muted">Small choices. Stronger days. Your progress starts here.</p>
+          </div>
+          <div class="quick-actions" aria-label="Quick actions">
+            <button class="quick-button" type="button" data-demo-action="food"><span aria-hidden="true">+</span> Log food</button>
+            <button class="quick-button quick-button--accent" type="button" data-demo-action="workout"><span aria-hidden="true">↗</span> Add workout</button>
+          </div>
+        </section>
+        <section class="tracking-toolbar" aria-label="Tracking date">
+          <div><strong>Daily journal</strong><p class="muted">Local demo · saved on this browser, not synced to the team database.</p></div>
+          <label for="log-date">Food & activity date <input id="log-date" type="date" required></label>
+        </section>
+        <div id="dashboard-status" class="status-message" role="status" aria-live="polite">Loading your progress…</div>
+        <div id="dashboard-grid" class="dashboard-grid" hidden></div>
+      </main>
+    </div>
+
+    <dialog id="food-dialog" class="food-dialog" aria-labelledby="food-dialog-title">
+      <div class="dialog-header">
+        <div><p class="card-kicker">Selected date’s nutrition</p><h2 id="food-dialog-title">Log food</h2></div>
+        <button type="button" class="dialog-close" data-close-food-dialog aria-label="Close food logger">×</button>
+      </div>
+      <div class="food-tabs" role="tablist" aria-label="Food options">
+        <button type="button" role="tab" aria-selected="true" aria-controls="food-search-panel" id="search-tab" data-food-tab="search">Search foods</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="custom-food-panel" id="custom-tab" data-food-tab="custom">Create custom food</button>
+      </div>
+
+      <section id="food-search-panel" role="tabpanel" aria-labelledby="search-tab">
+        <label class="search-field" for="food-search"><span class="sr-only">Search foods</span><span aria-hidden="true">⌕</span><input id="food-search" type="search" placeholder="Search chicken, rice, yogurt…" autocomplete="off"></label>
+        <p class="dialog-helper">Sample catalog + your custom foods. Choose servings and a meal to add to the selected date. Live search and barcode lookup need the nutrition API.</p>
+        <div id="food-search-results" class="food-search-results" aria-live="polite"></div>
+      </section>
+
+      <section id="custom-food-panel" role="tabpanel" aria-labelledby="custom-tab" hidden>
+        <p class="dialog-helper">Save a food you eat regularly. It will appear in your search results on this device.</p>
+        <form id="custom-food-form" class="custom-food-form" novalidate>
+          <div class="dialog-field dialog-field--wide"><label for="custom-name">Food name</label><input id="custom-name" name="name" type="text" maxlength="80" placeholder="Homemade burrito" required></div>
+          <div class="dialog-field"><label for="custom-calories">Calories</label><input id="custom-calories" name="calories" type="number" min="1" max="5000" inputmode="numeric" required></div>
+          <div class="dialog-field"><label for="custom-protein">Protein (g)</label><input id="custom-protein" name="protein" type="number" min="0" max="500" step="0.1" inputmode="decimal" required></div>
+          <div class="dialog-field"><label for="custom-carbs">Carbs (g)</label><input id="custom-carbs" name="carbohydrates" type="number" min="0" max="1000" step="0.1" inputmode="decimal" required></div>
+          <div class="dialog-field"><label for="custom-fat">Fat (g)</label><input id="custom-fat" name="fat" type="number" min="0" max="500" step="0.1" inputmode="decimal" required></div>
+          <div class="dialog-field dialog-field--wide"><label for="custom-meal">Meal</label><select id="custom-meal" name="meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div>
+          <div class="dialog-form-error" data-custom-food-error role="alert"></div>
+          <button class="custom-food-submit" type="submit">Save and add to today</button>
+        </form>
+      </section>
+    </dialog>
+
+    <script type="module" src="js/shared.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+  </body>
+</html>
