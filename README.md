@@ -1,6 +1,20 @@
-# Lockin front end
+# Lockin
 
-Lockin is a framework-free calorie and fitness tracking prototype built with HTML, CSS, and JavaScript modules.
+A responsive calorie and fitness tracker built with HTML, CSS, and JavaScript modules, no framework. Sign up, set a personalized calorie goal, log meals, macros, steps, and workouts by day, and follow your daily progress on a dashboard.
+
+## Highlights
+
+- Login and signup with validation, loading and error states, and a demo session guard
+- Calorie-goal calculator (Mifflin–St Jeor) with metric and imperial units
+- Dashboard with daily calories, macro progress, steps, meals, and workouts
+- Date-selectable food and step journal saved per user across reloads
+- Modular components (`components/`) and centralized config and API layers (`js/config.js`, `js/api.js`)
+- Accessible, responsive layout with keyboard focus and reduced-motion support
+- Unit tests for calculations, nutrition totals, and workouts, plus Playwright browser tests
+
+**Tech stack:** HTML5, CSS3, JavaScript (ES modules), Node.js test scripts, Playwright
+
+## About this repository
 
 This repository contains the web frontend. The team's separate backend foundation is in `Jordster07/LockIn`; it has not been integrated with this demo yet. Use the frontend review checklist and backend handoff documents here when bringing the two projects together.
 
