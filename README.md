@@ -1,6 +1,8 @@
-# Lockin
+# Lock-In | Fitness Tracker Frontend
 
 A responsive calorie and fitness tracker built with HTML, CSS, and JavaScript modules, no framework. Sign up, set a personalized calorie goal, log meals, macros, steps, and workouts by day, and follow your daily progress on a dashboard.
+
+> **Project scope:** This repository is the web frontend prototype for a Computer Science capstone team project. It uses demonstration data and browser storage; the standalone frontend is not a production authentication or backend deployment.
 
 ## Highlights
 
@@ -83,7 +85,7 @@ Use fictional data only. Demo passwords are never stored or verified: any eight-
 
 Nutrition and goals now use user-scoped `lockin-v2-*` keys. Older sample nutrition/global goals are intentionally not imported because they mixed sample totals and users; existing old keys are left untouched. Custom-food and workout keys remain compatible. Clearing site data removes local records. Macro targets and the 10,000-step target are demo defaults, not personalized recommendations. Calorie calculations are estimates, not medical advice.
 
-Barcode scanning/lookup, password recovery, live food search, server authentication, and cross-device sync are not implemented. AI and health-service integrations remain stretch goals. This is a responsive website, not a packaged Flutter/native app.
+Barcode scanning/lookup, password recovery, live food search, server authentication, and cross-device sync are not implemented. This is a responsive website, not a packaged Flutter/native app.
 
 ## Verification
 
