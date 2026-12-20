@@ -1,5 +1,9 @@
 # Lock-In | Fitness Tracker Frontend
 
+[![Frontend tests](https://github.com/Anmolkhadka797/Lockin/actions/workflows/frontend-tests.yml/badge.svg)](https://github.com/Anmolkhadka797/Lockin/actions/workflows/frontend-tests.yml)
+
+[Open the live frontend demo](https://anmolkhadka797.github.io/Lockin/) — use fictional data only.
+
 A responsive calorie and fitness tracker built with HTML, CSS, and JavaScript modules, no framework. Sign up, set a personalized calorie goal, log meals, macros, steps, and workouts by day, and follow your daily progress on a dashboard.
 
 > **Project scope:** This repository is the web frontend prototype for a Computer Science capstone team project. It uses demonstration data and browser storage; the standalone frontend is not a production authentication or backend deployment.

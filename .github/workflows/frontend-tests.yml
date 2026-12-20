@@ -1,0 +1,17 @@
+name: Frontend tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/nutrition-tests.mjs
+      - run: node --input-type=module -e 'globalThis.print = console.log; await import("./tests/calculations-cli.js");'
+      - run: node --input-type=module -e 'globalThis.print = console.log; await import("./tests/workout-tests.js");'
